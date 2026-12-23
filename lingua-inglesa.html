@@ -102,6 +102,18 @@ footer a{color:var(--sun)}
 .micro{background:var(--soft);border-radius:12px;padding:12px 16px;margin:12px 0}
 .textlink{font-size:15px}
 @media print{header.top,.cta,.filters,.aulabtns,.textbtns,.textbank .howto{display:none!important}.textbank{border:1px solid #999;background:#fff}.textcard{border:1px solid #999;break-inside:avoid}.tab{display:none}.tab.on{display:block}body{background:#fff;color:#000}.lesson,.chapter{border:1px solid #999}details.sim{border:1px solid #999}}
+
+.ttsbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.ttsbar button{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--teal);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.ttsbar button svg{width:17px;height:17px;flex:none}
+.ttsbar button.tts-play{background:var(--teal);color:#fff}
+.ttsbar button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.ttsbar button:disabled{opacity:.45;cursor:default}
+.ttsbar .tts-speed{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--mute);font-size:14px;font-weight:700}
+.ttsbar .tts-speed>span{white-space:nowrap}
+.ttsbar .tts-speed button{min-height:38px;padding:5px 12px;font-size:14px}
+.ttsbar .tts-msg{flex-basis:100%;color:var(--coral);font-size:14px;font-weight:700}
+@media print{.ttsbar{display:none!important}}
 </style></head>
 <body>
 <header class="top"><div class="w">
@@ -6343,4 +6355,172 @@ function doSearch(q){var box=document.getElementById('searchResults');q=(q||'').
 var res=IDX.filter(function(x){return (x.t+' '+x.s).toLowerCase().indexOf(q)>=0}).slice(0,12);
 box.hidden=false;box.innerHTML='<h3>Resultados da busca</h3>'+(res.length?res.map(function(x){return '<button type="button" class="res" onclick="openTarget(\''+x.u+'\','+x.n+',\''+(x.x||'')+'\')"><b>'+x.t+'</b><span>'+x.s+'</span></button>'}).join(''):'<p>Nenhum resultado para “'+q+'”. Tente um código (EF09LI15) ou palavra do título.</p>');
 }
-</script><a href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#173f35;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">← Página inicial</a></body></html>
+</script>
+<script>
+(function(){
+var synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+var bars=[];var current=null;var voicesCache=[];
+function pickVoice(){
+  if(!synth)return null;
+  var vs=synth.getVoices()||[];
+  if(vs.length)voicesCache=vs;else vs=voicesCache;
+  var i,v;
+  for(i=0;i<vs.length;i++){v=vs[i];if(/^en[-_]US/i.test(v.lang||''))return v}
+  for(i=0;i<vs.length;i++){v=vs[i];if(/^en([-_]|$)/i.test(v.lang||''))return v}
+  return null;
+}
+if(synth){pickVoice();if('onvoiceschanged' in synth)synth.onvoiceschanged=function(){pickVoice()};}
+function clean(t){
+  return (t||'').replace(/_{2,}/g,' ').replace(/\s+/g,' ').trim();
+}
+function chunksFor(reading){
+  var ps=reading.querySelectorAll('p');var out=[];
+  var parts=[];
+  if(ps.length){for(var i=0;i<ps.length;i++)parts.push(clean(ps[i].textContent))}
+  else parts.push(clean(reading.textContent));
+  parts.forEach(function(part){
+    if(!part)return;
+    if(part.length<=200){out.push(part);return}
+    var sentences=part.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g)||[part];
+    var buf='';
+    sentences.forEach(function(sent){
+      if((buf+sent).length>200&&buf){out.push(buf.trim());buf=sent}else buf+=sent;
+    });
+    if(buf.trim())out.push(buf.trim());
+  });
+  return out;
+}
+function setState(bar,state){
+  bar.state=state;
+  bar.playBtn.disabled=(state==='playing'||state==='paused');
+  bar.pauseBtn.disabled=(state==='idle');
+  bar.stopBtn.disabled=(state==='idle');
+  bar.pauseBtn.textContent=(state==='paused')?'Continuar':'Pausar';
+  bar.playBtn.setAttribute('aria-pressed',String(state!=='idle'));
+}
+function resetCurrent(){
+  if(current)setState(current,'idle');
+  current=null;
+}
+function stopAll(){
+  if(synth)synth.cancel();
+  resetCurrent();
+}
+function showMsg(bar,text){
+  bar.msg.textContent=text||'';
+}
+function speak(bar){
+  if(!synth){showMsg(bar,'Este navegador não oferece leitura em voz alta. Tente abrir a página em outro navegador.');return}
+  stopAll();
+  var voice=pickVoice();
+  if(!voice){
+    showMsg(bar,'Este aparelho não tem voz em inglês instalada, então a pronúncia pode sair errada. Se puder, instale uma voz em inglês nas configurações de acessibilidade/texto para fala.');
+  }else{
+    showMsg(bar,'');
+  }
+  var chunks=chunksFor(bar.reading);
+  if(!chunks.length)return;
+  current=bar;
+  setState(bar,'playing');
+  var remaining=chunks.length;
+  chunks.forEach(function(text){
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';
+    u.rate=bar.slow?0.7:0.95;
+    if(voice)u.voice=voice;
+    u.onend=function(){
+      remaining--;
+      if(remaining<=0&&current===bar)resetCurrent();
+    };
+    u.onerror=function(e){
+      if(e&&(e.error==='canceled'||e.error==='interrupted'))return;
+      remaining--;
+      if(remaining<=0&&current===bar)resetCurrent();
+    };
+    synth.speak(u);
+  });
+}
+var speakerSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+function makeBtn(label,cls){
+  var b=document.createElement('button');
+  b.type='button';if(cls)b.className=cls;b.textContent=label;
+  return b;
+}
+function buildBar(reading){
+  var barEl=document.createElement('div');
+  barEl.className='ttsbar';
+  var title='';
+  var scope=reading.closest('.textcard,.chapter,details.sim');
+  if(scope){
+    var h=scope.querySelector('h5,h4');
+    if(h)title=clean(h.textContent).replace(/^Capítulo-texto\s*—\s*/,'');
+  }
+  if(reading.closest('.profonly'))title='roteiro de listening do minissimulado';
+  var suffix=title?(': '+title):'';
+  var playBtn=makeBtn('','tts-play');
+  playBtn.innerHTML=speakerSvg+'<span>Ouvir em inglês</span>';
+  playBtn.setAttribute('aria-label','Ouvir o texto em inglês'+suffix);
+  playBtn.setAttribute('aria-pressed','false');
+  var pauseBtn=makeBtn('Pausar');
+  pauseBtn.setAttribute('aria-label','Pausar ou continuar a leitura'+suffix);
+  pauseBtn.disabled=true;
+  var stopBtn=makeBtn('Parar');
+  stopBtn.setAttribute('aria-label','Parar a leitura'+suffix);
+  stopBtn.disabled=true;
+  var speedWrap=document.createElement('span');
+  speedWrap.className='tts-speed';
+  var speedLabel=document.createElement('span');
+  speedLabel.textContent='Velocidade:';
+  var normalBtn=makeBtn('Normal');
+  normalBtn.setAttribute('aria-pressed','true');
+  normalBtn.setAttribute('aria-label','Velocidade normal'+suffix);
+  var slowBtn=makeBtn('Lento');
+  slowBtn.setAttribute('aria-pressed','false');
+  slowBtn.setAttribute('aria-label','Velocidade lenta, para treino'+suffix);
+  speedWrap.appendChild(speedLabel);
+  speedWrap.appendChild(normalBtn);
+  speedWrap.appendChild(slowBtn);
+  var msg=document.createElement('span');
+  msg.className='tts-msg';
+  msg.setAttribute('role','status');
+  barEl.appendChild(playBtn);
+  barEl.appendChild(pauseBtn);
+  barEl.appendChild(stopBtn);
+  barEl.appendChild(speedWrap);
+  barEl.appendChild(msg);
+  reading.parentNode.insertBefore(barEl,reading);
+  var bar={el:barEl,reading:reading,playBtn:playBtn,pauseBtn:pauseBtn,stopBtn:stopBtn,msg:msg,slow:false,state:'idle'};
+  function setSlow(slow){
+    if(bar.slow===slow)return;
+    bar.slow=slow;
+    normalBtn.setAttribute('aria-pressed',String(!slow));
+    slowBtn.setAttribute('aria-pressed',String(slow));
+    if(current===bar&&bar.state!=='idle')speak(bar);
+  }
+  playBtn.addEventListener('click',function(){speak(bar)});
+  pauseBtn.addEventListener('click',function(){
+    if(!synth||current!==bar)return;
+    if(bar.state==='playing'){synth.pause();setState(bar,'paused')}
+    else if(bar.state==='paused'){synth.resume();setState(bar,'playing')}
+  });
+  stopBtn.addEventListener('click',function(){if(current===bar)stopAll()});
+  normalBtn.addEventListener('click',function(){setSlow(false)});
+  slowBtn.addEventListener('click',function(){setSlow(true)});
+  bars.push(bar);
+  return bar;
+}
+function init(){
+  var readings=document.querySelectorAll('.reading');
+  for(var i=0;i<readings.length;i++)buildBar(readings[i]);
+  document.addEventListener('click',function(e){
+    if(!current)return;
+    var t=e.target.closest?e.target.closest('button'):null;
+    if(!t||t.closest('.ttsbar'))return;
+    if(t.closest('#menu')||t.classList.contains('uhead')||t.closest('.aulabtns')||t.closest('.textbtns')||t.textContent.trim()==='Fechar texto')stopAll();
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<a href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#173f35;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">← Página inicial</a></body></html>
