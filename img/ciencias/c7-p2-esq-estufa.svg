@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" font-family="Verdana, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Esquema comparando o efeito estufa natural com o efeito estufa intensificado: a luz do Sol aquece a superfície; parte do calor volta ao espaço e parte é retida pela camada de gases; com mais gases vindos de combustíveis fósseis e do desmatamento, mais calor fica retido e a temperatura média sobe</title>
+<defs>
+  <marker id="ey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f2b33d"/></marker>
+  <marker id="eo" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07a2e"/></marker>
+  <marker id="eg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="600" fill="#fffdf7"/>
+
+<!-- ===== painel 1: natural ===== -->
+<rect x="20" y="20" width="450" height="565" rx="14" fill="#fffdf7" stroke="#1d5e51" stroke-width="2"/>
+<text x="245" y="56" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d5e51">Efeito estufa natural</text>
+<!-- Sol -->
+<circle cx="420" cy="110" r="26" fill="#f2b33d" stroke="#e07a2e" stroke-width="2"/>
+<text x="420" y="116" text-anchor="middle" font-size="18" font-weight="bold" fill="#2b2b2b">Sol</text>
+<!-- camada de gases -->
+<rect x="30" y="200" width="430" height="50" rx="10" fill="#86c1bc" opacity="0.7"/>
+<g fill="#2b2b2b" opacity="0.5"><circle cx="60" cy="215" r="4"/><circle cx="140" cy="236" r="4"/><circle cx="230" cy="212" r="4"/><circle cx="330" cy="238" r="4"/><circle cx="400" cy="214" r="4"/><circle cx="440" cy="236" r="4"/></g>
+<text x="36" y="282" font-size="18" fill="#1d5e51" font-weight="bold">gases de</text>
+<text x="36" y="304" font-size="18" fill="#1d5e51" font-weight="bold">efeito estufa</text>
+<!-- superfície -->
+<rect x="21" y="462" width="448" height="122" fill="#1d5e51"/>
+<g>
+  <line x1="60" y1="462" x2="60" y2="444" stroke="#8a5a35" stroke-width="5"/><circle cx="60" cy="430" r="17" fill="#3f8f6b" stroke="#2b2b2b" stroke-width="1.5"/>
+  <line x1="100" y1="462" x2="100" y2="440" stroke="#8a5a35" stroke-width="5"/><circle cx="100" cy="424" r="19" fill="#3f8f6b" stroke="#2b2b2b" stroke-width="1.5"/>
+  <line x1="140" y1="462" x2="140" y2="444" stroke="#8a5a35" stroke-width="5"/><circle cx="140" cy="430" r="17" fill="#3f8f6b" stroke="#2b2b2b" stroke-width="1.5"/>
+</g>
+<!-- luz do Sol -->
+<line x1="402" y1="134" x2="322" y2="452" stroke="#f2b33d" stroke-width="9" marker-end="url(#ey)"/>
+<!-- calor que volta ao espaço -->
+<path d="M190,458 C180,380 205,300 195,124" fill="none" stroke="#e07a2e" stroke-width="5" marker-end="url(#eo)"/>
+<path d="M300,458 C290,380 315,300 305,124" fill="none" stroke="#e07a2e" stroke-width="5" marker-end="url(#eo)"/>
+<!-- calor retido -->
+<path d="M218,458 L246,228 L272,452" fill="none" stroke="#e07a2e" stroke-width="5" stroke-linejoin="round" marker-end="url(#eo)"/>
+<!-- termômetro -->
+<rect x="430" y="300" width="18" height="120" rx="9" fill="#fffdf7" stroke="#2b2b2b" stroke-width="2"/>
+<rect x="434" y="370" width="10" height="52" fill="#e07a2e"/>
+<circle cx="439" cy="432" r="14" fill="#e07a2e" stroke="#2b2b2b" stroke-width="2"/>
+<!-- legenda -->
+<line x1="40" y1="494" x2="82" y2="494" stroke="#f2b33d" stroke-width="7" marker-end="url(#ey)"/>
+<text x="96" y="500" font-size="18" fill="#fffdf7">luz do Sol</text>
+<line x1="60" y1="540" x2="60" y2="512" stroke="#e07a2e" stroke-width="5" marker-end="url(#eo)"/>
+<text x="96" y="532" font-size="18" fill="#fffdf7">calor que volta ao espaço</text>
+<path d="M44,574 L58,548 L72,570" fill="none" stroke="#e07a2e" stroke-width="4" stroke-linejoin="round" marker-end="url(#eo)"/>
+<text x="96" y="566" font-size="18" fill="#fffdf7">calor retido pelos gases</text>
+
+<!-- ===== painel 2: intensificado ===== -->
+<rect x="490" y="20" width="450" height="565" rx="14" fill="#fffdf7" stroke="#e07a2e" stroke-width="2"/>
+<text x="715" y="56" text-anchor="middle" font-size="22" font-weight="bold" fill="#e07a2e">Efeito estufa intensificado</text>
+<circle cx="900" cy="110" r="26" fill="#f2b33d" stroke="#e07a2e" stroke-width="2"/>
+<text x="900" y="116" text-anchor="middle" font-size="18" font-weight="bold" fill="#2b2b2b">Sol</text>
+<!-- camada mais espessa -->
+<rect x="500" y="178" width="430" height="90" rx="10" fill="#86c1bc"/>
+<g fill="#2b2b2b" opacity="0.5">
+  <circle cx="520" cy="192" r="4"/><circle cx="548" cy="230" r="4"/><circle cx="576" cy="205" r="4"/><circle cx="604" cy="250" r="4"/><circle cx="632" cy="192" r="4"/><circle cx="660" cy="232" r="4"/>
+  <circle cx="688" cy="200" r="4"/><circle cx="716" cy="254" r="4"/><circle cx="744" cy="190" r="4"/><circle cx="772" cy="226" r="4"/><circle cx="800" cy="252" r="4"/><circle cx="828" cy="200" r="4"/>
+  <circle cx="856" cy="238" r="4"/><circle cx="884" cy="196" r="4"/><circle cx="910" cy="246" r="4"/><circle cx="535" cy="258" r="4"/><circle cx="700" cy="226" r="4"/><circle cx="860" cy="212" r="4"/>
+</g>
+<text x="504" y="160" font-size="18" font-weight="bold" fill="#1d5e51">mais gases na atmosfera</text>
+<!-- superfície -->
+<rect x="491" y="462" width="448" height="122" fill="#1d5e51"/>
+<!-- fábrica -->
+<rect x="505" y="420" width="56" height="42" fill="#8a5a35" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="540" y="380" width="14" height="40" fill="#8a5a35" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="514" y="432" width="12" height="12" fill="#f2b33d"/><rect x="532" y="432" width="12" height="12" fill="#f2b33d"/>
+<g fill="#2b2b2b" opacity="0.35"><circle cx="550" cy="365" r="10"/><circle cx="558" cy="345" r="13"/><circle cx="552" cy="320" r="15"/></g>
+<!-- desmatamento: tocos e fogo -->
+<rect x="585" y="446" width="14" height="16" fill="#8a5a35" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="612" y="448" width="14" height="14" fill="#8a5a35" stroke="#2b2b2b" stroke-width="1.5"/>
+<path d="M596,446 q-8,-14 4,-30 q2,12 10,14 q6,-10 2,-22 q16,14 8,38 z" fill="#e07a2e" stroke="#2b2b2b" stroke-width="1.5"/>
+<g fill="#2b2b2b" opacity="0.35"><circle cx="610" cy="395" r="10"/><circle cx="614" cy="372" r="13"/><circle cx="608" cy="346" r="15"/></g>
+<path d="M554,302 L566,276" stroke="#2b2b2b" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#eg)"/>
+<path d="M610,328 L620,276" stroke="#2b2b2b" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#eg)"/>
+<!-- luz do Sol -->
+<line x1="884" y1="134" x2="852" y2="452" stroke="#f2b33d" stroke-width="9" marker-end="url(#ey)"/>
+<!-- calor que volta (menos) -->
+<path d="M800,458 C790,380 815,300 805,124" fill="none" stroke="#e07a2e" stroke-width="5" marker-end="url(#eo)"/>
+<!-- calor retido (mais) -->
+<path d="M642,458 L668,222 L694,452" fill="none" stroke="#e07a2e" stroke-width="5" stroke-linejoin="round" marker-end="url(#eo)"/>
+<path d="M716,458 L742,222 L768,452" fill="none" stroke="#e07a2e" stroke-width="5" stroke-linejoin="round" marker-end="url(#eo)"/>
+<!-- termômetro mais alto -->
+<rect x="904" y="300" width="18" height="120" rx="9" fill="#fffdf7" stroke="#2b2b2b" stroke-width="2"/>
+<rect x="908" y="318" width="10" height="104" fill="#e07a2e"/>
+<circle cx="913" cy="432" r="14" fill="#e07a2e" stroke="#2b2b2b" stroke-width="2"/>
+<!-- legenda -->
+<text x="506" y="500" font-size="18" fill="#fffdf7">Combustíveis fósseis e desmatamento</text>
+<text x="506" y="532" font-size="18" fill="#fffdf7">lançam mais gases de efeito estufa:</text>
+<text x="506" y="564" font-size="18" font-weight="bold" fill="#fffdf7">mais calor retido, o planeta aquece.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNGNjNTljNi1mMWI2LTRhNmMtOTI4OS1lNTcwMDQzOTI4NGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHd7mTaZbXM+yuHHJAMZ8kIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMTZkOTUwOS05YjU2LTQ0ZDItOGMyMC1kOTlhMjIzMTliNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoiXor5ISBfhaTUns9J5TBywAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZDKteboLDdRLaSBFdPnkRh3uIZvOndcgEe8Gcjj82mmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaO8fg3A2f3UVJoW9t8LjzvsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJ3leclUrk/BizC1f/GqFVJi5AHHjJt1JvrQo911DjW1ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR7MZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU0Y2M1OWM2LWYxYjYtNGE2Yy05Mjg5LWU1NzAwNDM5Mjg0YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1Y2QyOWU4LTZhNzQtNDU4Mi1hOWI2LTk1ZmNjMjY4MmIxN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBkMq15ugsN1EtpIEV0+eRGHe4hm86d1yAR7wZyOPzaaaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVTINx12fbRzGHELBWehqe74EL+rTMkQSO5yMtNv74xOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglfUv6NuI7JX+RYUNt4mAnSteKlx/Gr0vIln1p19mqoN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBDJmCT129HcVaDGX9dzwnmThgnJynn72lzTxocr6E6NmyZCb0ICZcY+iysafYrZRX+Vtrw/ssI+mKOO64CqvSw=</c2pa:manifest></metadata></svg>
