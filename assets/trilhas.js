@@ -23,3 +23,22 @@
     }
   });
 })();
+
+/* Projetos por ano e aba ativa visível no celular */
+(function(){
+  document.querySelectorAll('.ts-anos-btns').forEach(function(g){
+    var box=g.parentNode;
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-ano]'); if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      box.querySelectorAll('.ts-ano-grupo').forEach(function(d){d.hidden=d.getAttribute('data-ano')!==b.getAttribute('data-ano');});
+    });
+  });
+  function ver(tl){
+    var a=tl.querySelector('[aria-selected="true"]');
+    if(a&&tl.scrollWidth>tl.clientWidth){var l=a.offsetLeft-tl.offsetLeft-16;tl.scrollTo?tl.scrollTo({left:l,behavior:'smooth'}):(tl.scrollLeft=l);}
+  }
+  document.querySelectorAll('[role="tablist"]').forEach(function(tl){
+    tl.addEventListener('click',function(){setTimeout(function(){ver(tl);},40);});
+  });
+})();
